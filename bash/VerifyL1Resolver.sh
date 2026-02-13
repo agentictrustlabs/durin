@@ -1,5 +1,10 @@
-#!/bin/bash
-source .env
+#!/usr/bin/env bash
+set -euo pipefail
+
+ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+
+# shellcheck source=/dev/null
+source "$ROOT_DIR/.env"
 
 if [ -z "$L1_RESOLVER_URL" ] || [ -z "$L1_RESOLVER_SIGNER" ] || [ -z "$L1_RESOLVER_OWNER" ] || [ -z "$L1_RESOLVER_ADDRESS" ]; then
     echo "Error: All environment variables that start with L1_RESOLVER_ must be set"
